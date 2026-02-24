@@ -13,6 +13,12 @@ export default function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null));
 
   function handleClick(i) {
+
+    if (squares[i]) {
+      // Returning if the square is already filled.
+      return;
+    }
+
     // This creates a copy of the array
     const nextSquares = squares.slice();
 
