@@ -7,7 +7,7 @@ function Square({value, onSquareClick}) {
 function Board() {
 
   // Keeping track of who's turn it is.
-  const [isXNext, setXIsNext] = useState(true);
+  const [xIsNext, setXIsNext] = useState(true);
 
   //Filling up the 9 squares with null values.
   const [squares, setSquares] = useState(Array(9).fill(null));
@@ -22,14 +22,14 @@ function Board() {
     // This creates a copy of the array
     const nextSquares = squares.slice();
 
-    if(isXNext) {
+    if(xIsNext) {
       nextSquares[i] = "X";
     } else {
       nextSquares[i] = "O";
     }
 
     setSquares(nextSquares);
-    setXIsNext(!isXNext);
+    setXIsNext(!xIsNext);
   }
 
   const winner = calculateWinner(squares);
@@ -38,7 +38,7 @@ function Board() {
   if (winner) {
     status = "Winner: " + winner;
   } else {
-    status = "Next player: " + (isXNext ? "X" : "O");
+    status = "Next player: " + (xIsNext ? "X" : "O");
   }
 
   return (
@@ -91,7 +91,7 @@ export default function Game() {
   return (
     <div className="game">
       <div className="game-board">
-        <Board />
+        <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
       </div>
       <div className="game-info">
         <ol>{/*TODO*/}</ol>
