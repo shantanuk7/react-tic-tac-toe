@@ -6,14 +6,24 @@ function Square({value, onSquareClick}) {
 
 export default function Board() {
 
+  // Keeping track of who's turn it is.
+  const [isXNext, setXIsNext] = useState(true);
+
   //Filling up the 9 squares with null values.
   const [squares, setSquares] = useState(Array(9).fill(null));
 
   function handleClick(i) {
     // This creates a copy of the array
     const nextSquares = squares.slice();
-    nextSquares[i] = "X";
+
+    if(isXNext) {
+      nextSquares[i] = "X";
+    } else {
+      nextSquares[i] = "O";
+    }
+
     setSquares(nextSquares);
+    setXIsNext(!isXNext);
   }
 
   return (
