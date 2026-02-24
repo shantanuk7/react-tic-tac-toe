@@ -14,8 +14,8 @@ export default function Board() {
 
   function handleClick(i) {
 
-    if (squares[i]) {
-      // Returning if the square is already filled.
+    if (squares[i] || calculateWinner(squares)) {
+      // Returning if the square is already filled OR if there is a winner.
       return;
     }
 
@@ -32,9 +32,19 @@ export default function Board() {
     setXIsNext(!isXNext);
   }
 
+  const winner = calculateWinner(squares);
+
+  let status;
+  if (winner) {
+    status = "Winner: " + winner;
+  } else {
+    status = "Next player: " + (isXNext ? "X" : "O");
+  }
+
   return (
       <>
-         <div className="board-row">
+        <div className="status">{status}</div>
+        <div className="board-row">
           <Square value={squares[0]} onSquareClick={() => handleClick(0)}/>
           <Square value={squares[1]} onSquareClick={() => handleClick(1)}/>
           <Square value={squares[2]} onSquareClick={() => handleClick(2)}/>
